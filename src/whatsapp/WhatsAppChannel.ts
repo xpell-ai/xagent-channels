@@ -239,6 +239,8 @@ export class WhatsAppChannel implements XChannel {
           });
           return;
         }
+        response.set("Content-Type", "text/plain; charset=utf-8");
+        response.set("Cache-Control", "no-store");
         response.status(200).send(challenge);
       });
 

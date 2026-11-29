@@ -200,6 +200,8 @@ test("GET verification returns only a matching challenge", async () => {
   } });
   assert.equal(valid.statusCode, 200);
   assert.equal(valid.body, "54321");
+  assert.equal(valid.headers["Content-Type"], "text/plain; charset=utf-8");
+  assert.equal(valid.headers["Cache-Control"], "no-store");
   const invalid = await invoke(handler, { query: {
     "hub.mode": "subscribe",
     "hub.verify_token": "wrong",
