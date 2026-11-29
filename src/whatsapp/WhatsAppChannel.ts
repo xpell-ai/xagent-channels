@@ -41,6 +41,7 @@ export type WhatsAppChannelConfig = {
   _verify_token: string;
   _graph_api_version: string;
   _send_timeout_ms?: number;
+  _outbound_format?: "markdown";
 };
 
 export type WhatsAppChannelDependencies = {
@@ -117,6 +118,7 @@ export class WhatsAppChannel implements XChannel {
   readonly #verifyToken: string;
   readonly #graphApiVersion: string;
   readonly #sendTimeoutMs: number;
+  readonly #formatMarkdown: boolean;
   readonly #fetch: WhatsAppFetch;
   readonly #now: () => number;
   readonly #onDeliveryStatus?: WhatsAppChannelDependencies["_on_delivery_status"];
@@ -140,6 +142,7 @@ export class WhatsAppChannel implements XChannel {
     this.#verifyToken = config?._verify_token;
     this.#graphApiVersion = config?._graph_api_version;
     this.#sendTimeoutMs = config?._send_timeout_ms ?? DEFAULT_SEND_TIMEOUT_MS;
+    this.#formatMarkdown = config?._outbound_format === "markdown";
     this.#fetch = dependencies._fetch ?? fetch;
     this.#now = dependencies._now ?? Date.now;
     this.#onDeliveryStatus = dependencies._on_delivery_status;
@@ -162,6 +165,7 @@ export class WhatsAppChannel implements XChannel {
           _fetch: this.#fetch,
           _now: this.#now,
           _timeout_ms: this.#sendTimeoutMs,
+          _format_markdown: this.#formatMarkdown,
         });
         this.#status = "ready";
       } catch {

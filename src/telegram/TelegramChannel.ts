@@ -30,6 +30,7 @@ export type TelegramChannelConfig = {
   _id: string;
   _bot_token: string;
   _webhook_secret: string;
+  _outbound_format?: "markdown";
 };
 
 export type TelegramChannelDependencies = {
@@ -93,6 +94,7 @@ export class TelegramChannel implements XChannel {
 
   readonly #botToken: string;
   readonly #webhookSecret: string;
+  readonly #formatMarkdown: boolean;
   readonly #fetch: TelegramFetch;
   readonly #now: () => number;
 
@@ -109,6 +111,7 @@ export class TelegramChannel implements XChannel {
     this._id = config?._id;
     this.#botToken = config?._bot_token;
     this.#webhookSecret = config?._webhook_secret;
+    this.#formatMarkdown = config?._outbound_format === "markdown";
     this.#fetch = dependencies._fetch ?? fetch;
     this.#now = dependencies._now ?? Date.now;
   }
@@ -127,6 +130,7 @@ export class TelegramChannel implements XChannel {
           this.#botToken,
           this.#fetch,
           this.#now,
+          this.#formatMarkdown,
         );
         this.#status = "ready";
       } catch (error) {

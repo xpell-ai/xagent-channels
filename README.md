@@ -204,6 +204,19 @@ sending. Its `XChannel` contract carries a recipient ID but no proof of that
 ID's provenance; the adapter validates its shape and uses the trusted
 host/Agent composition boundary for authorization.
 
+## Optional outbound Markdown
+
+Configure a Telegram or WhatsApp Channel with `_outbound_format: "markdown"`
+to format its outbound text. With this option omitted, requests retain their
+current payloads. Formatting changes only the provider request. The Agent's
+stored response and delivery receipts use the existing contract.
+
+The shared formatter supports basic emphasis, headings, lists, quotes,
+HTTP(S) links and inline code. Telegram uses escaped HTML and leaves
+incompatible entity combinations as safe text. WhatsApp uses its native
+text markers and appends link destinations as visible URLs. Unsupported
+syntax remains literal. No message is split or resent as a formatting fallback.
+
 ## Current limitations
 
 V0.1 does not provide Telegram polling, media, files, callback queries, inline

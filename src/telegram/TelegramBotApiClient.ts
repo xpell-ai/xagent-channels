@@ -2,6 +2,7 @@ import type {
   XChannelOutboundMessage,
   XChannelSendResult,
 } from "@xpell/agent";
+import { formatOutboundMarkdown } from "../outbound-markdown.js";
 
 import {
   TELEGRAM_CHANNEL_ERROR_CODES,
@@ -50,21 +51,29 @@ export class TelegramBotApiClient {
   readonly #botToken: string;
   readonly #fetch: TelegramFetch;
   readonly #now: () => number;
+  readonly #formatMarkdown: boolean;
 
-  constructor(botToken: string, fetchImpl: TelegramFetch, now: () => number) {
+  constructor(botToken: string, fetchImpl: TelegramFetch, now: () => number, formatMarkdown = false) {
     this.#botToken = botToken;
     this.#fetch = fetchImpl;
     this.#now = now;
+    this.#formatMarkdown = formatMarkdown;
   }
 
   async sendMessage(
     message: XChannelOutboundMessage,
   ): Promise<XChannelSendResult> {
     validateOutboundMessage(message);
+    const formatted = this.#formatMarkdown
+      ? formatOutboundMarkdown(message._text, "telegram") : { text: message._text };
+    if (!formatted) throw new TelegramChannelError(
+      TELEGRAM_CHANNEL_ERROR_CODES.BAD_MESSAGE, "Telegram outbound text exceeds the message limit",
+    );
 
     const payload: Record<string, unknown> = {
       chat_id: message._external_conversation_id,
-      text: message._text,
+      text: formatted.text,
+      ...(formatted.parseMode ? { parse_mode: formatted.parseMode } : {}),
     };
     if (message._reply_to_external_message_id !== undefined) {
       payload.reply_parameters = {
