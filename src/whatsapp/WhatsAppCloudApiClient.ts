@@ -2,6 +2,7 @@ import type {
   XChannelOutboundMessage,
   XChannelSendResult,
 } from "@xpell/agent";
+import { formatOutboundMarkdown } from "../outbound-markdown.js";
 
 import {
   WHATSAPP_CHANNEL_ERROR_CODES,
@@ -83,6 +84,7 @@ export class WhatsAppCloudApiClient {
   readonly #fetch: WhatsAppFetch;
   readonly #now: () => number;
   readonly #timeoutMs: number;
+  readonly #formatMarkdown: boolean;
 
   constructor(options: {
     _phone_number_id: string;
@@ -91,6 +93,7 @@ export class WhatsAppCloudApiClient {
     _fetch: WhatsAppFetch;
     _now: () => number;
     _timeout_ms: number;
+    _format_markdown?: boolean;
   }) {
     this.#phoneNumberId = options._phone_number_id;
     this.#accessToken = options._access_token;
@@ -98,18 +101,21 @@ export class WhatsAppCloudApiClient {
     this.#fetch = options._fetch;
     this.#now = options._now;
     this.#timeoutMs = options._timeout_ms;
+    this.#formatMarkdown = options._format_markdown === true;
   }
 
   async sendMessage(
     message: XChannelOutboundMessage,
   ): Promise<XChannelSendResult> {
     validateMessage(message);
+    const text = this.#formatMarkdown
+      ? formatOutboundMarkdown(message._text, "whatsapp")?.text ?? message._text : message._text;
     const body = {
       messaging_product: "whatsapp",
       recipient_type: "individual",
       to: message._external_conversation_id,
       type: "text",
-      text: { preview_url: false, body: message._text },
+      text: { preview_url: false, body: text },
       ...(message._reply_to_external_message_id !== undefined
         ? { context: { message_id: message._reply_to_external_message_id } }
         : {}),
