@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.1.0] — Unreleased candidate
+
+Aligns the reviewed channel adapters with the Agent and Node 2.1.0 peers.
+
 ## [2.0.8] — 2026-11-13 (unreleased candidate)
 
 - Coordinate the existing Telegram and WhatsApp Channel adapters with Agent/XNode 2.0.8.
