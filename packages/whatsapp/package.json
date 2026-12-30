@@ -1,0 +1,107 @@
+{
+  "name": "@xpell/agent-channel-whatsapp",
+  "version": "2.1.0",
+  "description": "Agent-owned WhatsApp Channel adapter for Xpell.",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/whatsapp/index.js",
+  "types": "./dist/whatsapp/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/whatsapp/index.d.ts",
+      "import": "./dist/whatsapp/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/stage-sources.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "npm run build && npm run typecheck && node scripts/test-standalone.mjs",
+    "prepack": "npm run build"
+  },
+  "xpell": {
+    "_tests": [
+      {
+        "_id": "xpell-agent-channel-whatsapp.script.test",
+        "_title": "@xpell/agent-channel-whatsapp package acceptance test",
+        "_owner": "@xpell/agent-channel-whatsapp",
+        "_suite": "xpell-agent-channel-whatsapp.package",
+        "_scope": "package",
+        "_runtime": "node",
+        "_description": "Builds the package and verifies signed text, default receive, verified handoff and outbound acceptance.",
+        "_profiles": [
+          "xpell-agent-channel-whatsapp.package"
+        ],
+        "_tags": [
+          "package",
+          "whatsapp",
+          "channel",
+          "webhook"
+        ],
+        "_entry": {
+          "_type": "script",
+          "_script": "test"
+        }
+      },
+      {
+        "_id": "xpell-agent-channel-whatsapp.package.check",
+        "_title": "@xpell/agent-channel-whatsapp package metadata check",
+        "_owner": "@xpell/agent-channel-whatsapp",
+        "_suite": "xpell-agent-channel-whatsapp.package",
+        "_scope": "package",
+        "_runtime": "node",
+        "_description": "Verifies package metadata and declared local entries without publishing or network checks.",
+        "_profiles": [
+          "xpell-agent-channel-whatsapp.package"
+        ],
+        "_tags": [
+          "package-check"
+        ],
+        "_entry": {
+          "_type": "package-check",
+          "_check": "package"
+        }
+      }
+    ],
+    "_test_profiles": [
+      {
+        "_id": "xpell-agent-channel-whatsapp.package",
+        "_title": "WhatsApp Channel package verification",
+        "_includes": [
+          "xpell-agent-channel-whatsapp.*"
+        ],
+        "_tags": [
+          "package",
+          "whatsapp"
+        ]
+      }
+    ]
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@xpell/agent": "2.2.0",
+    "@xpell/node": "2.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.15",
+    "@xpell/agent": "2.2.0",
+    "@xpell/node": "2.2.0",
+    "typescript": "7.0.2",
+    "@types/express": "5.0.6",
+    "@types/better-sqlite3": "7.6.13",
+    "@types/ws": "8.18.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xpell-ai/xagent-channels.git",
+    "directory": "packages/whatsapp"
+  }
+}

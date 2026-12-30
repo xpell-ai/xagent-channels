@@ -4,9 +4,14 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "Official provider Channel adapters for @xpell/agent.",
+  "description": "Compatibility entry points for the official provider Channels for @xpell/agent.",
   "files": [
-    "dist",
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/telegram/index.js",
+    "dist/telegram/index.d.ts",
+    "dist/whatsapp/index.js",
+    "dist/whatsapp/index.d.ts",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
@@ -33,8 +38,10 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p .",
-    "test": "pnpm run build && tsc -p tsconfig.test.json && node --test tests/*.test.mjs",
-    "publish-alpha-next": "pnpm version prerelease --preid=alpha && pnpm publish --tag alpha"
+    "test": "npm run build && npm run typecheck && node --import ./packages/telegram/tests/loopback-only.mjs --test --test-timeout=15000 tests/*.test.mjs",
+    "publish-alpha-next": "pnpm version prerelease --preid=alpha && pnpm publish --tag alpha",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "prepack": "npm run build"
   },
   "xpell": {
     "_tests": [
@@ -104,14 +111,17 @@
   "author": "Tamir Fridman <fridman.tamir@gmail.com> (https://github.com/fridman-tamir)",
   "license": "MIT",
   "peerDependencies": {
-    "@xpell/agent": "workspace:*",
-    "@xpell/node": "workspace:*"
+    "@xpell/agent": "2.2.0",
+    "@xpell/node": "2.2.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@xpell/agent": "workspace:*",
-    "@xpell/node": "workspace:*",
-    "typescript": "^7.0.2"
+    "@types/node": "22.19.15",
+    "@xpell/agent": "2.2.0",
+    "@xpell/node": "2.2.0",
+    "typescript": "7.0.2",
+    "@types/express": "5.0.6",
+    "@types/better-sqlite3": "7.6.13",
+    "@types/ws": "8.18.1"
   },
   "engines": {
     "node": ">=22.0.0"
@@ -119,5 +129,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/xpell-ai/xagent-channels.git"
+  },
+  "dependencies": {
+    "@xpell/agent-channel-telegram": "2.1.0",
+    "@xpell/agent-channel-whatsapp": "2.1.0"
   }
 }

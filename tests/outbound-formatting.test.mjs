@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { TelegramChannel } from "../dist/telegram/index.js";
-import { WhatsAppChannel } from "../dist/whatsapp/index.js";
+import { TelegramChannel } from "@xpell/agent-channels/telegram";
+import { WhatsAppChannel } from "@xpell/agent-channels/whatsapp";
 
 const source = [
   "# תפריט 😀", "+ **פלאפל** וגם _סלט_", "2. ~~אזל~~", "> `**literal** <raw>`",
