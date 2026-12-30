@@ -1,0 +1,74 @@
+[
+  {
+    "package": "@xpell/agent",
+    "archive": "xpell-agent-2.2.0.tgz",
+    "sha256": "c623ba563e423eeb26305e548544b89c6193dbabe549fd15140eb6e7056953cc",
+    "repository": "xpell-ai/xagent",
+    "commit": "5e788ab56dda8061c3f64ecc2cc06c84c57070dc",
+    "tree": "85ed5abe8c981bb56af592dbf98ceca458340545",
+    "integrity": "sha512-eMQp+P9ryBmVX/wHm2NSAwC8b45hzyo6Z4U57W+OMidAcBYL0Ny+C26sGyVF6PNGLMi1Rj9FofR/aquFyB4JHA=="
+  },
+  {
+    "package": "@xpell/agent-channels",
+    "archive": "xpell-agent-channels-2.2.0.tgz",
+    "sha256": "7c772ce581b0330ba139be673fd0f8eaff59f330602baab245e6d31542b8e21a",
+    "repository": "xpell-ai/xagent-channels",
+    "commit": "81100a1d4a7bf79a7b0eb6d4f6fac3819695d0fe",
+    "tree": "5ed38f68401ab9ede87290bc66e496947f00ab38",
+    "integrity": "sha512-MBKKX47ao/hAWOdUqxtG2JVDeq0G7FmWowjgxggA8VYOqRq43hBEmfdTbReGsnNJ5H0Vdl5s0HnvCAt1rp9dOA=="
+  },
+  {
+    "package": "@xpell/core",
+    "archive": "xpell-core-2.2.0.tgz",
+    "sha256": "d11e0977bacc0c8dae10209236edcab832d257fc0c1c8cce04752310c48490a2",
+    "repository": "xpell-ai/xpell-core",
+    "commit": "87e142a901354da8a6ee894751375105e2af95a4",
+    "tree": "a7339de279867edfce88d578a138e6356d05ed99",
+    "integrity": "sha512-GRd+08/h8GECGj4lfXKl0AS1E/dW9/Tej2yozfIOo6OxA88ZX3ogL2l7TA/MGGE4bQeEGBvOVbuXrqrA9YjipQ=="
+  },
+  {
+    "package": "@xpell/file-service",
+    "archive": "xpell-file-service-2.2.0.tgz",
+    "sha256": "9f9d990ea385ba75f3e10697ff9a697a1ff1988ac16118a74ed726bbb2ea3a3a",
+    "repository": "xpell-ai/x-file-service",
+    "commit": "cd85900a2441ed5d55c8141b9b6cc70955b5ddeb",
+    "tree": "6d0c2323cba82324966473100918c2e67b859abe",
+    "integrity": "sha512-cA5VWe9VPYAFmoNbsFoiUrz4qQXav8pQI1NUH9yD63GgFXaRF2cvvfPAzIXc/9BDK0qQoVzoLsrvEpo9ez8gtw=="
+  },
+  {
+    "package": "@xpell/mcp",
+    "archive": "xpell-mcp-2.2.0.tgz",
+    "sha256": "ecea5988387f957a56c64ced7baa01b7b401cf334aabed23a2498ff2ec05f191",
+    "repository": "xpell-ai/xmcp",
+    "commit": "cfdcfdc55edad9fa26792746a804e202ef6f41c4",
+    "tree": "2903007e13f31550b6453fd84e42a4755a451dae",
+    "integrity": "sha512-xuY/JBhb90BHrJLpd1NWeB+M8L3BTtsfREtaocMgZbv6+M4VhPiI1e9HEO7Gz9xi7H8ZqSb44zoBIKwP82MF/g=="
+  },
+  {
+    "package": "@xpell/node",
+    "archive": "xpell-node-2.2.0.tgz",
+    "sha256": "d58c46e93190b97580ed3adda2b2ca265c892ccb473d125f4c03276b2d807383",
+    "repository": "xpell-ai/xnode",
+    "commit": "d128af11e44c4d96a65d727eb59b884ef45866b9",
+    "tree": "e1bffc1aee4a86dd674889e017eeffc2869a9d7e",
+    "integrity": "sha512-c9Q7u9tWje28DQG26Gtp1fVQpJI/sWUq1GAHvDMJSNjhRPbAEWwnk5LWnWCo6f9m94KpewOweJTzb1gdLGTzxQ=="
+  },
+  {
+    "package": "@xpell/node-core",
+    "archive": "xpell-node-core-2.2.0.tgz",
+    "sha256": "db43a9180089fd13d7a81e9e9d30973ff95f5d0cb72ecafd6fea6843a51f0d00",
+    "repository": "xpell-ai/xnode-core",
+    "commit": "f0235e988f79f6cfa7180c63175df16ced3656a2",
+    "tree": "408e573cc849366dfd7db381da82caa5fed15616",
+    "integrity": "sha512-f9G0RUUvFoHNYvhMliqR00/Guv7R9U5RaaBZjAOZUTUOxIW/W4T/32ACEV+kvy7ShQ3kAuk6CxWcdB2wpj1uAQ=="
+  },
+  {
+    "package": "@xpell/vibe",
+    "archive": "xpell-vibe-2.2.0.tgz",
+    "sha256": "8a2f0bddbd1cd756967a6499f18f27a933ffbeab8e6c48238d65587d3d76203a",
+    "repository": "xpell-ai/xvibe",
+    "commit": "c37da7cf4b913da67addaf927a3b402433041395",
+    "tree": "f3393503e0fcb6dc1c7e1a40113e7c5941edbfb6",
+    "integrity": "sha512-gW/qhC3SrvtZrUHKamtnQDZ502P/GRF+kvn70Cljp9wtlVytKR15UhGK8fSj2lRXP/g2cgk+LmkqrdtoURzGLw=="
+  }
+]
