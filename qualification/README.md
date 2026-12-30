@@ -17,9 +17,10 @@ Agent and Node are peers in every provider package. Node resolves one Core and N
 
 ## Prepare and pack
 
-Run from a fresh checkout under Node 22.23.1 with npm 10.9.8, pnpm 10.25.0 and Python 3. Run the standalone package checks before installing the root facade. The Gate 1 isolation check detects providers that become visible through the parent checkout's node_modules. Warm the npm cache and pnpm store with the verified Gate 1 dependency inputs. Use absolute paths for `npm_config_cache`, `GATE1_PNPM_STORE` and `SEALED_SDK_DIR`. `SEALED_SDK_DIR` should contain the SDK archives in `packages/telegram/qualification/sealed-sdk.json`.
+Run from a fresh checkout under Node 22.23.1 with npm 10.9.8, pnpm 10.25.0 and Python 3. Run the standalone package checks before installing the root facade. The Gate 1 isolation check detects providers that become visible through the parent checkout's node_modules. Set the build shell file-creation mask to `022` for byte-identical archives. npm records file modes in the tarball. Warm the npm cache and pnpm store with the verified Gate 1 dependency inputs. Use absolute paths for `npm_config_cache`, `GATE1_PNPM_STORE` and `SEALED_SDK_DIR`. `SEALED_SDK_DIR` should contain the SDK archives in `packages/telegram/qualification/sealed-sdk.json`.
 
 ```sh
+umask 022
 out_dir="$(mktemp -d)"
 export npm_config_cache
 for provider in telegram whatsapp; do
