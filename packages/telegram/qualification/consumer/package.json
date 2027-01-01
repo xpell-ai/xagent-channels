@@ -1,0 +1,28 @@
+{
+  "name": "telegram-gate1-consumer",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.25.0",
+  "dependencies": {
+    "@xpell/agent": "2.2.0",
+    "@xpell/node": "2.2.0",
+    "@xpell/agent-channel-telegram": "file:./telegram.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.15",
+    "typescript": "7.0.2",
+    "@types/express": "5.0.6",
+    "@types/better-sqlite3": "7.6.13",
+    "@types/ws": "8.18.1"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json --noEmit false --outDir dist",
+    "test": "node --experimental-import-meta-resolve --import ./tests/loopback-only.mjs --test --test-timeout=15000 tests/*.test.mjs"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3@12.11.1"
+    ]
+  }
+}

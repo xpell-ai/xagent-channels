@@ -1,17 +1,14 @@
 # @xpell/agent-channels
 
-## 2.0.8 release candidate
+The compatibility package re-exports the standalone Telegram and WhatsApp
+packages from the original root and provider subpaths. Each provider class is
+owned by its standalone package. Both adapters are plain `XChannel` instances
+owned by an `XAgent`. The host supplies credentials, routes and application
+scope.
 
-Target publication date: **13 November 2026**; this candidate has not been published.
-Use the coordinated 2.0.8 runtime dependencies. See [CHANGELOG](./CHANGELOG.md)
-for package changes and qualification limits; [LICENSE](./LICENSE) contains the MIT terms.
-
-Official provider Channel adapters for `@xpell/agent`.
-
-The package provides text-only `TelegramChannel` and `WhatsAppChannel`
-provider adapters. Both are plain `XChannel`s owned by an `XAgent`, not
-`XModule`s. Provider configuration, webhook registration, application scope,
-and persistent identity resolution belong to the host application.
+The local Gate 2 candidate uses the qualified Xpell 2.2.0 Agent and Node peers.
+See [qualification](qualification/README.md) for local packing and verification,
+and [LICENSE](./LICENSE) for the MIT terms.
 
 ## Telegram setup
 
@@ -106,10 +103,21 @@ and registering the webhook URL with Telegram.
 
 ## Imports
 
+Install only the provider you use in a new consumer.
+
+```ts
+import { TelegramChannel } from "@xpell/agent-channel-telegram";
+import { WhatsAppChannel } from "@xpell/agent-channel-whatsapp";
+```
+
+Existing imports continue to work. Each subpath and the root re-export the
+same classes and types as the corresponding standalone package.
+
 ```ts
 import { TelegramChannel } from "@xpell/agent-channels/telegram";
-// The root also re-exports the implemented Telegram surface:
-import { TelegramChannel } from "@xpell/agent-channels";
+import { WhatsAppChannel } from "@xpell/agent-channels/whatsapp";
+// The root exports both.
+import { TelegramChannel, WhatsAppChannel } from "@xpell/agent-channels";
 ```
 
 ## WhatsApp Cloud API setup
@@ -232,12 +240,9 @@ or product-specific Pulse logic.
 
 ## Development
 
-```bash
-pnpm build
-pnpm test
-```
-
-Tests use injected `fetch` implementations and never call Meta or Telegram.
+Stage the two local archives under `work/archives` as described in the
+[qualification guide](qualification/README.md), then run `npm ci`,
+`npm run build` and `npm test`. The tests inject mock provider transports.
 
 ## License
 

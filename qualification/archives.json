@@ -1,0 +1,23 @@
+{
+  "telegram": {
+    "name": "@xpell/agent-channel-telegram",
+    "version": "2.1.0",
+    "filename": "xpell-agent-channel-telegram-2.1.0.tgz",
+    "sha256": "adae24342df9ad2816f07a8d470c1df25e633ead66f2156cf50a72c1d2039c8e",
+    "integrity": "sha512-yMsgDWg5oT0wyT0+m7a3sWbuUV/dkDchbnOM2doaEyPb1LiJDrDMa8EF+5lOtBIZY29HGlLEaaSy8vSyV11o4Q=="
+  },
+  "whatsapp": {
+    "name": "@xpell/agent-channel-whatsapp",
+    "version": "2.1.0",
+    "filename": "xpell-agent-channel-whatsapp-2.1.0.tgz",
+    "sha256": "4616884f220c23003334589feed6ce221d8d352ffc45dbdce5060015bf12f6d0",
+    "integrity": "sha512-R7qb5/2yt00azhFW2txO0fQKQvfMm7q9RYg0cJPszUq3l39vLvVSg3SK/I1tW7JaSMbWmFDaluaRE23W2oqb1w=="
+  },
+  "facade": {
+    "name": "@xpell/agent-channels",
+    "version": "2.1.0",
+    "filename": "xpell-agent-channels-2.1.0.tgz",
+    "sha256": "ed74af9905a59978909b417362457f7f9b0b52b8b7571ecddeddc9850d56a187",
+    "integrity": "sha512-ACk/hdFzqYh4lPfXO1LS2z0mAqFLasrOC538bhNAQZqUGlzJ9HM1C4Lm+gLZlRSslFB3P5cPFWcAX8hKUx002g=="
+  }
+}

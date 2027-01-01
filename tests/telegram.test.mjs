@@ -259,16 +259,19 @@ test("route paths are exact and deterministic", () => {
   );
 });
 
-test("the package declares no persistence, AI, SDK, queue, or scheduler dependency", async () => {
+test("the facade pins just the standalone providers and the released runtime peers", async () => {
   const packageJson = JSON.parse(
     await (await import("node:fs/promises")).readFile(
-      new URL("../package.json", import.meta.url),
+      new URL(import.meta.resolve("@xpell/agent-channels/package.json")),
       "utf8",
     ),
   );
-  assert.deepEqual(Object.keys(packageJson.dependencies ?? {}), []);
-  assert.deepEqual(Object.keys(packageJson.peerDependencies).sort(), [
-    "@xpell/agent",
-    "@xpell/node",
-  ]);
+  assert.deepEqual(packageJson.dependencies, {
+    "@xpell/agent-channel-telegram": packageJson.version,
+    "@xpell/agent-channel-whatsapp": packageJson.version,
+  });
+  assert.deepEqual(packageJson.peerDependencies, {
+    "@xpell/agent": "2.2.0",
+    "@xpell/node": "2.2.0",
+  });
 });

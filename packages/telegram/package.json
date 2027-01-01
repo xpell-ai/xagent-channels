@@ -1,0 +1,107 @@
+{
+  "name": "@xpell/agent-channel-telegram",
+  "version": "2.1.0",
+  "description": "Agent-owned Telegram Channel adapter for Xpell.",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/telegram/index.js",
+  "types": "./dist/telegram/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/telegram/index.d.ts",
+      "import": "./dist/telegram/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/stage-sources.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "npm run build && npm run typecheck && node --experimental-import-meta-resolve --import ./tests/loopback-only.mjs --test --test-timeout=15000 tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "xpell": {
+    "_tests": [
+      {
+        "_id": "xpell-agent-channel-telegram.script.test",
+        "_title": "@xpell/agent-channel-telegram package acceptance test",
+        "_owner": "@xpell/agent-channel-telegram",
+        "_suite": "xpell-agent-channel-telegram.package",
+        "_scope": "package",
+        "_runtime": "node",
+        "_description": "Builds the package and verifies Telegram webhook ingress, XAgent execution, and outbound Bot API delivery.",
+        "_profiles": [
+          "xpell-agent-channel-telegram.package"
+        ],
+        "_tags": [
+          "package",
+          "telegram",
+          "channel",
+          "webhook"
+        ],
+        "_entry": {
+          "_type": "script",
+          "_script": "test"
+        }
+      },
+      {
+        "_id": "xpell-agent-channel-telegram.package.check",
+        "_title": "@xpell/agent-channel-telegram package metadata check",
+        "_owner": "@xpell/agent-channel-telegram",
+        "_suite": "xpell-agent-channel-telegram.package",
+        "_scope": "package",
+        "_runtime": "node",
+        "_description": "Verifies package metadata and declared local entries without publishing or network checks.",
+        "_profiles": [
+          "xpell-agent-channel-telegram.package"
+        ],
+        "_tags": [
+          "package-check"
+        ],
+        "_entry": {
+          "_type": "package-check",
+          "_check": "package"
+        }
+      }
+    ],
+    "_test_profiles": [
+      {
+        "_id": "xpell-agent-channel-telegram.package",
+        "_title": "Telegram Channel package verification",
+        "_includes": [
+          "xpell-agent-channel-telegram.*"
+        ],
+        "_tags": [
+          "package",
+          "telegram"
+        ]
+      }
+    ]
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@xpell/agent": "2.2.0",
+    "@xpell/node": "2.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.15",
+    "@xpell/agent": "2.2.0",
+    "@xpell/node": "2.2.0",
+    "typescript": "7.0.2",
+    "@types/express": "5.0.6",
+    "@types/better-sqlite3": "7.6.13",
+    "@types/ws": "8.18.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xpell-ai/xagent-channels.git",
+    "directory": "packages/telegram"
+  }
+}
