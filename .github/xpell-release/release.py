@@ -114,6 +114,15 @@ def read(url, host, limit, headers=None, *, allow_missing=False):
     return data
 
 
+def matches_baseline(row, audit_tag, tags):
+    baseline = {k: v for k, v in tags.items() if k != audit_tag}
+    if not row.get("firstPublication"):
+        return baseline == row["distTags"]
+    return (row["package"] in ("@xpell/agent-channel-telegram", "@xpell/agent-channel-whatsapp")
+            and row["version"] == "2.2.1" and audit_tag == "staging-2-2-1"
+            and row["distTags"] is None and baseline in ({}, {"latest": row["version"]}))
+
+
 def packument(row, audit_tag, state, expected_archive=None):
     package = row["package"]
     endpoint = REGISTRY+"/"+quote(package, safe="@")
@@ -121,7 +130,10 @@ def packument(row, audit_tag, state, expected_archive=None):
                            {"Accept":"application/vnd.npm.install-v1+json"}))
     version = row["version"]
     tags = data["dist-tags"]
-    require(data["name"] == package and {k:v for k,v in tags.items() if k != audit_tag} == row["distTags"],
+    if row.get("firstPublication"):
+        require(state == "published" and set(data["versions"]) <= {version, "0.0.0-stage"},
+                f"{package} unexpected first-publication state")
+    require(data["name"] == package and matches_baseline(row, audit_tag, tags),
             f"{package} existing dist-tags changed")
     require(tags.get(audit_tag) in (None, version), f"{package} audit tag points to another version")
     if state == "vacant":
